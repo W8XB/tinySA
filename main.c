@@ -217,6 +217,16 @@ static THD_FUNCTION(Thread1, arg)
   // Init UI and plot grid
   area_height = AREA_HEIGHT_NORMAL;
   ui_init();
+
+  // --- Custom Callsign Splash Screen ---
+  ili9341_set_background(LCD_BG_COLOR);
+  ili9341_set_foreground(LCD_FG_COLOR);
+  ili9341_clear_screen();
+  ili9341_drawstring("Welcome KF8GRU love you", 80, 110);
+  chThdSleepMilliseconds(2500);
+  ili9341_clear_screen();
+  // -------------------------------------
+
   //Initialize graph plotting
   plot_init();
 
