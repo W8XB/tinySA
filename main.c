@@ -214,19 +214,25 @@ static THD_FUNCTION(Thread1, arg)
 {
   (void)arg;
   chRegSetThreadName("sweep");
-  // Init UI and plot grid
-  area_height = AREA_HEIGHT_NORMAL;
-  ui_init();
-
-  // --- Custom Callsign Splash Screen ---
+ // --- Custom Callsign Splash Screen ---
   ili9341_set_background(LCD_BG_COLOR);
-  ili9341_set_foreground(LCD_FG_COLOR);
   ili9341_clear_screen();
-  ili9341_drawstring("Welcome KF8GRU love you", 80, 110);
+  
+  // Draw a crisp border box around the screen (x, y, width, height, color)
+  ili9341_fill(10, 10, 300, 3, RGB565(0, 255, 0));    // Top green line
+  ili9341_fill(10, 227, 300, 3, RGB565(0, 255, 0));  // Bottom green line
+
+  // Big yellow welcome text (size 3 = 3x bigger!)
+  ili9341_set_foreground(RGB565(255, 255, 0));
+  ili9341_drawstring_size("WELCOME", 75, 75, 3);
+
+  // Huge cyan callsign (size 4 = 4x bigger!)
+  ili9341_set_foreground(RGB565(0, 255, 255));
+  ili9341_drawstring_size("Dar - KF8GRU", 55, 125, 4);
+
   chThdSleepMilliseconds(2500);
   ili9341_clear_screen();
   // -------------------------------------
-
   //Initialize graph plotting
   plot_init();
 
