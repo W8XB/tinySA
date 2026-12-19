@@ -1,0 +1,29 @@
+name: Build tinySA Ultra+ Firmware
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install ARM Compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+
+      - name: Compile tinySA Ultra+ (.bin)
+        run: make TARGET="F303"
+
+      - name: Upload tinySA4.bin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tinySA-Ultra-Plus-Firmware
+          path: "**/*.bin"
